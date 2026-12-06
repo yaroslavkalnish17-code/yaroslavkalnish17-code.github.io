@@ -617,6 +617,12 @@ body{background:var(--base);color:var(--paper)}
 @media(prefers-reduced-motion:reduce){
  .price-disclosure::details-content,.price-disclosure summary svg{transition:none}
 }
+
+.price3 .course-disclosure{background:none;border:0;border-radius:12px}
+.price3 .course-disclosure summary{position:relative;display:grid;place-items:center;min-height:56px;padding:12px 38px;text-align:center;border-radius:12px}
+.price3 .course-disclosure summary h4{margin:0!important}
+.price3 .course-disclosure summary svg{position:absolute;right:13px}
+.price3 .course-disclosure[open] .row{margin-top:14px}
 </style>
 
 <!-- Яндекс Метрика и пиксель ВК: впишите номера в SITE_CFG, код подключится сам -->
@@ -807,12 +813,13 @@ document.documentElement.className += " js";
       </div>
 
       <div class="price3">
-        <h4 class="h3 rv" style="margin-bottom:32px">Стоимость курса</h4>
+        <details class="price-disclosure course-disclosure"><summary><h4 class="h3 rv">Стоимость курса</h4><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="row rv d1">
           <div class="cell"><span class="z">1 зона</span><span class="v num"><span data-edit="edu-1" data-label="Обучение: 1 зона, ₽">30 000</span><small>₽</small></span></div>
           <div class="cell"><span class="z">2 зоны</span><span class="v num"><span data-edit="edu-2" data-label="Обучение: 2 зоны, ₽">49 000</span><small>₽</small></span></div>
           <div class="cell"><span class="z">3 зоны</span><span class="v num"><span data-edit="edu-3" data-label="Обучение: 3 зоны, ₽">67 000</span><small>₽</small></span></div>
         </div>
+        </details>
       </div>
       <ul class="perks rv d2">
           <li><svg><use href="#i-dipl"/></svg><span>Диплом с занесением в Госуслуги</span></li>
@@ -842,12 +849,13 @@ document.documentElement.className += " js";
         </div>
       </div>
       <div class="price3 brow-prices">
-        <h4 class="h3">Курсы и цены</h4>
+        <details class="price-disclosure course-disclosure"><summary><h4 class="h3">Курсы и цены</h4><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="row">
           <div class="cell"><span class="z">Бровист и ламимейкер · 3 дня</span><span class="v num"><span data-edit="brow-full" data-label="Бровист и ламимейкер, ₽">22 500</span><small>₽</small></span></div>
           <div class="cell"><span class="z">Бровист · 2 дня</span><span class="v num"><span data-edit="brow-only" data-label="Бровист, ₽">17 700</span><small>₽</small></span></div>
           <div class="cell"><span class="z">Ламимейкер · 1 день</span><span class="v num"><span data-edit="lash-course" data-label="Ламимейкер, ₽">11 900</span><small>₽</small></span></div>
         </div>
+        </details>
         <p class="course-materials">На занятиях предоставляются расходники и методические пособия. Практика проходит на моделях. Возможна рассрочка через банк.</p>
         <div class="acts">
           <a class="btn" href="https://vk.ru/anna_v_beauty" target="_blank" rel="noopener">Написать ВКонтакте</a>
