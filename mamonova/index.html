@@ -34,7 +34,6 @@
 
 <link rel="preload" href="fonts/pf-it-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/anna-pm-1.webp" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -193,21 +192,21 @@ ul{margin:0;padding:0;list-style:none}
 .hero .lead b{font-weight:500;color:var(--paper)}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .hero .acts .btn{min-width:200px}
-.hero-photo{position:relative;justify-self:end;width:100%;max-width:540px;margin-right:calc(-.5*var(--gutter))}
-.hero-photo .frame{position:relative;aspect-ratio:408/472;overflow:hidden;border-radius:2px}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.hero-photo .frame{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(0deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(0deg,transparent 0,#000 22%);mask-composite:intersect}
-.hero-photo .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.4) 100%);pointer-events:none}
-.hero-photo figcaption{position:absolute;left:38%;bottom:18px;z-index:1;font-size:13px;color:#e8e8e8;letter-spacing:.01em}
+
+
+
+
+
+
 .hero .rule{width:64px;height:1px;background:rgba(255,255,255,.6);margin-top:32px}
 .js .hero h1 .ln>span{transform:translateY(105%);transition:transform 1.25s var(--ease)}
 .js .hero .h-fade{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.js .hero-photo .frame{clip-path:inset(12% 0 0 0);transition:clip-path 1.5s var(--ease)}
-.js .hero-photo img{transform:scale(1.08);filter:grayscale(1) blur(6px);transition:transform 1.8s var(--ease),filter 1.6s var(--ease)}
+
+
 .js .ready .hero h1 .ln>span{transform:none}
 .js .ready .hero .h-fade{opacity:1;transform:none}
-.js .ready .hero-photo .frame{clip-path:inset(0 0 0 0)}
-.js .ready .hero-photo img{transform:none;filter:none}
+
+
 .js .ready .hero h1 .ln:nth-child(2)>span{transition-delay:.08s}
 .js .ready .hero h1 .ln:nth-child(3)>span{transition-delay:.16s}
 .js .ready .hero .h-fade{transition-delay:.45s}
@@ -220,13 +219,13 @@ ul{margin:0;padding:0;list-style:none}
   .hero .lead{margin-top:18px;font-size:17px}
   .hero .rule{display:none}
   .hero .acts{margin-top:28px}
-  .hero-photo{justify-self:stretch;max-width:none;order:-1;margin-inline:calc(-1*var(--gutter));width:auto}
-  .hero-photo .frame{aspect-ratio:auto;height:72svh;min-height:420px;max-height:640px;border-radius:0;-webkit-mask-image:none;mask-image:none}
-  .hero-photo img{object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
-  .hero-photo figcaption{display:none}
-  .hero-photo .frame::after{inset:0 0 -2px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 38%,rgba(0,0,0,.75) 62%,#000 84%)}
-  .hero-photo .frame{background:#000;margin-bottom:-1px}
-  .hero-photo figcaption{left:var(--gutter)}
+
+
+
+
+
+
+
   .hero .acts .btn{flex:1 1 100%}
 }
 
@@ -487,8 +486,8 @@ ul{margin:0;padding:0;list-style:none}
   .js .rv{transform:none;filter:none;transition:opacity .4s linear}
   .js .hero h1 .ln>span,.js .ready .hero h1 .ln>span{transform:none;transition:none}
   .js .hero .h-fade{transform:none;transition:opacity .4s linear}
-  .js .hero-photo .frame{clip-path:none;transition:none}
-  .js .hero-photo img{transform:none;filter:none;transition:none}
+
+
   .js [role="tabpanel"].enter{animation:none}
   .btn:hover,.f-btn:hover{transform:none}
 }
@@ -525,11 +524,11 @@ body{background:var(--base);color:var(--paper)}
 .hero .lead b{font-weight:600}
 .hero .acts{margin-top:31px}
 .hero .acts .btn{min-width:0}
-.hero-photo{width:100%;margin:0;max-width:none;align-self:center;border:1px solid #d5e8c459;border-radius:26px;padding:12px;background:#16382a99;box-shadow:0 25px 55px -28px #02130c}
-.hero-photo .frame{height:auto;min-height:0;max-height:none;aspect-ratio:1.25;mask-image:none;-webkit-mask-image:none;border-radius:17px;background:#294438}
-.hero-photo img{object-position:57% center;mask-image:none;-webkit-mask-image:none}
-.hero-photo .frame::after{display:none}
-.hero-photo figcaption{position:static;display:block;padding:10px 6px 3px;color:var(--graphite);font-size:13px}
+
+
+
+
+
 .sec{padding-block:clamp(66px,8.5vw,120px)}
 .sec-head{margin-bottom:clamp(30px,5vw,60px)}
 .sec-head h2,.about h2{font-style:normal}
@@ -597,16 +596,16 @@ body{background:var(--base);color:var(--paper)}
  .hero h1{font-size:clamp(39px,8.8vw,68px)}
  .hero .lead{margin-top:17px}
  .hero .acts{margin-top:22px}
- .hero-photo{order:0}
- .hero-photo .frame{aspect-ratio:1.55;border-radius:14px}
+
+
  .about .grid{grid-template-columns:minmax(0,1fr)}
  .about figure{max-width:390px}
  .blocks{grid-template-columns:1fr}
 }
 @media(max-width:590px){
  .hero .acts .btn{flex:1 1 100%;width:100%}
- .hero-photo{padding:8px;border-radius:20px}
- .hero-photo figcaption{padding:8px 4px 3px}
+
+
  .price3:not(.brow-prices) .cell{padding:19px 0}
  .perks{grid-template-columns:1fr 1fr}
  .perks li{font-size:15px}
@@ -623,6 +622,40 @@ body{background:var(--base);color:var(--paper)}
 .price3 .course-disclosure summary h4{margin:0!important}
 .price3 .course-disclosure summary svg{position:absolute;right:13px}
 .price3 .course-disclosure[open] .row{margin-top:14px}
+
+/* Отзывы и первый экран */
+.hero .wrap{min-height:0;display:block;padding-block:clamp(115px,13vw,182px) clamp(55px,8vw,95px)}
+.hero .wrap>div{max-width:970px;margin:0 auto;text-align:center}
+.hero h1{text-wrap:balance}
+.hero .lead{margin-inline:auto}
+.hero .acts{justify-content:center}
+.anna-reviews-head{max-width:none;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.anna-reviews-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.anna-reviews-controls[hidden]{display:none}
+.anna-reviews-controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #87a18f;border-radius:50%;background:#153a2c;color:var(--paper)}
+.anna-reviews-controls button:not(:disabled):hover{background:#28533d}
+.anna-reviews-controls button:disabled{opacity:.48;cursor:default}
+.anna-reviews-controls svg{width:18px;height:18px}
+.anna-reviews{--review-gap:18px;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--review-gap))/3);gap:var(--review-gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.anna-reviews::-webkit-scrollbar{display:none}
+.anna-reviews figure{position:relative;min-width:0;margin:0;padding:27px clamp(19px,2.4vw,32px);border:0;border-radius:20px;background:#fff;color:#152e23;scroll-snap-align:start}
+.anna-reviews figcaption{padding-bottom:13px;border-bottom:1px solid #dfe7df;margin-bottom:15px;line-height:1.35}
+.anna-reviews figcaption span{color:#4d6255;margin-top:5px}
+.anna-reviews blockquote{font-size:clamp(15px,1.14vw,17px)}
+.anna-reviews-meter{margin-top:13px;color:var(--graphite);font-size:14px;font-variant-numeric:tabular-nums}
+.anna-reviews-meter:empty{display:none}
+@media(max-width:1020px){.anna-reviews{grid-auto-columns:calc((100% - var(--review-gap))/2)}}
+@media(max-width:860px){
+  .top{position:sticky;inset:0 0 auto;background:#0b241b;color:var(--paper)}
+  .top .nav{inset:64px 0 auto;overflow-y:auto;max-height:calc(100dvh - 64px)}
+  .hero .wrap{padding-block:46px 54px}
+}
+@media(max-width:560px){
+  .anna-reviews{--review-gap:12px;grid-auto-columns:calc(100% - 27px)}
+  .anna-reviews figure{padding-block:22px}
+  .anna-reviews-head{align-items:center}
+}
+
 </style>
 
 <!-- Яндекс Метрика и пиксель ВК: впишите номера в SITE_CFG, код подключится сам -->
@@ -706,12 +739,6 @@ document.documentElement.className += " js";
         <a class="btn ghost" href="https://dikidi.app/1510772" target="_blank" rel="noopener">Записаться на процедуру</a>
       </div>
     </div>
-    <figure class="hero-photo">
-      <div class="frame">
-        <img src="img/anna-pm-1.webp" width="960" height="426" alt="Перманентный макияж губ из портфолио Анны" fetchpriority="high" decoding="async">
-      </div>
-      <figcaption>Перманентный макияж губ · работа Анны Мамоновой</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -1160,8 +1187,13 @@ document.documentElement.className += " js";
 <!-- ===== 7. Контакты ===== -->
 <section class="sec" id="otzyvy" aria-labelledby="h-reviews">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-reviews">Отзывы</h2></div>
-    <div class="anna-reviews">
+    <div class="sec-head anna-reviews-head"><h2 id="h-reviews">Отзывы</h2>
+      <div class="anna-reviews-controls" hidden>
+        <button id="reviews-prev" type="button" aria-label="Предыдущий отзыв" aria-controls="anna-reviews"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button id="reviews-next" type="button" aria-label="Следующий отзыв" aria-controls="anna-reviews"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="anna-reviews" id="anna-reviews" role="region" aria-label="Отзывы клиентов" tabindex="0">
       <figure><figcaption>Оформление бровей<span>29 января 2025</span></figcaption><blockquote>уже не первый раз прихожу к Анне на оформление и окрашивание бровей, это просто восторг!! с Анной мои брови просто преобразились, очень много комплиментов получила благодаря тому что Анна смогла их «раскрыть» спасибо!!!</blockquote></figure>
       <figure><figcaption>Перманентный макияж<span>16 октября 2025</span></figcaption><blockquote>Очень классный мастер, сделала сначала у нее брови, была в невероятном восторге, все время хотелось смотреться в зеркало Это очень удобно и красиво. Через месяц сделала губы, смотрятся естественно и нежно. Спасибо Анне ❤️</blockquote></figure>
       <figure><figcaption>Обучение бровистов</figcaption><blockquote>Эти два дня пролетели как один миг: интереснейшая теория, отработки на красивых моделях, уютные кофейные брейки с девичьими разговорами 🤭 ☕... и, конечно, бесценные знания.</blockquote></figure>
@@ -1169,6 +1201,7 @@ document.documentElement.className += " js";
       <figure><figcaption>Оформление бровей<span>14 декабря 2024</span></figcaption><blockquote>Аня уже знает что мне нужно , я расслабляюсь и получаю удовольствие.</blockquote></figure>
       <figure><figcaption>Перманентный макияж<span>17 апреля 2026</span></figcaption><blockquote>В этом году пришла на обновление губ. Я всем довольна, в студии чисто уютно, мастер вежливая, очень комфортно с ней общаться. Теперь рекомендую всем своим знакомым.</blockquote></figure>
     </div>
+    <p class="anna-reviews-meter" id="reviews-meter"></p>
   </div>
 </section>
 
@@ -1317,6 +1350,45 @@ document.documentElement.className += " js";
     r.addEventListener('scroll',function(){updRail(r)},{passive:true});
     updRail(r);
   });
+
+  /* Отзывы: нативный свайп, стрелки и видимый диапазон карточек. */
+  var reviews=d.getElementById('anna-reviews');
+  var reviewPrevious=d.getElementById('reviews-prev'), reviewNext=d.getElementById('reviews-next');
+  var reviewMeter=d.getElementById('reviews-meter');
+  function reviewPositions(){
+    var end=reviews.scrollWidth-reviews.clientWidth;
+    return Array.from(reviews.children,function(card){return Math.min(end,card.offsetLeft-reviews.firstElementChild.offsetLeft)});
+  }
+  function updateReviews(){
+    var start=reviews.scrollLeft, end=start+reviews.clientWidth, visible=[];
+    Array.from(reviews.children).forEach(function(card,i){
+      var left=card.offsetLeft-reviews.firstElementChild.offsetLeft;
+      if(left>=start-3 && left+card.offsetWidth<=end+3)visible.push(i+1);
+    });
+    if(!visible.length){
+      var positions=reviewPositions();
+      visible.push(positions.reduce(function(best,point,i){return Math.abs(point-start)<Math.abs(positions[best]-start)?i:best},0)+1);
+    }
+    var first=visible[0], last=visible[visible.length-1];
+    reviewMeter.textContent=(first===last?String(first):first+'–'+last)+' из '+reviews.children.length;
+    reviewPrevious.disabled=start<3;
+    reviewNext.disabled=end>=reviews.scrollWidth-3;
+  }
+  function moveReview(dir){
+    var start=reviews.scrollLeft, positions=reviewPositions();
+    var next=dir>0?positions.find(function(x){return x>start+3}):positions.reverse().find(function(x){return x<start-3});
+    if(next===undefined)return;
+    reviews.scrollTo({left:next,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  reviewPrevious.addEventListener('click',function(){moveReview(-1)});
+  reviewNext.addEventListener('click',function(){moveReview(1)});
+  reviews.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveReview(e.key==='ArrowRight'?1:-1)}
+  });
+  reviews.addEventListener('scroll',updateReviews,{passive:true});
+  window.addEventListener('resize',updateReviews,{passive:true});
+  d.querySelector('.anna-reviews-controls').hidden=false;
+  updateReviews();
 
   /* карта: грузим, только когда до неё долистали */
   var map=d.getElementById('map');
