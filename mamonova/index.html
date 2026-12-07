@@ -494,13 +494,6 @@ ul{margin:0;padding:0;list-style:none}
 .brow-prices .v{white-space:nowrap}
 .brow-prices .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .brow-prices .course-materials{color:var(--ash);margin-top:24px;max-width:65ch}
-.anna-reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,4vw,56px)}
-.anna-reviews figure{margin:0;padding:24px 0;border-top:1px solid var(--line)}
-.anna-reviews figcaption{font-weight:600;margin-bottom:12px}
-.anna-reviews figcaption span{display:block;font-size:.875rem;font-weight:400;margin-top:3px}
-.anna-reviews blockquote{margin:0;line-height:1.6}
-@media(max-width:880px){.anna-reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.anna-reviews{grid-template-columns:minmax(0,1fr)}}
 
 /* Тёмно-зелёная версия студии */
 :root{--ink:#071e17;--paper:#fbf5eb;--graphite:#c4d5ca;--ash:#c4d5ca;--mist:#0c281e;--line:#52705e;--smoke:#426051;--base:#0a241b;--panel:#143a2b;--accent:#d9e8c1;--warm:#e8cdb8}
@@ -636,15 +629,25 @@ body{background:var(--base);color:var(--paper)}
 .anna-reviews-controls button:not(:disabled):hover{background:#28533d}
 .anna-reviews-controls button:disabled{opacity:.48;cursor:default}
 .anna-reviews-controls svg{width:18px;height:18px}
-.anna-reviews{--review-gap:18px;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--review-gap))/3);gap:var(--review-gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.anna-reviews{--review-gap:18px;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--review-gap))/2);gap:var(--review-gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .anna-reviews::-webkit-scrollbar{display:none}
-.anna-reviews figure{position:relative;min-width:0;margin:0;padding:27px clamp(19px,2.4vw,32px);border:0;border-radius:20px;background:#fff;color:#152e23;scroll-snap-align:start}
-.anna-reviews figcaption{padding-bottom:13px;border-bottom:1px solid #dfe7df;margin-bottom:15px;line-height:1.35}
-.anna-reviews figcaption span{color:#4d6255;margin-top:5px}
-.anna-reviews blockquote{font-size:clamp(15px,1.14vw,17px)}
+.anna-review{display:grid;place-items:center;min-width:0;height:clamp(345px,44vw,478px);padding:12px;border-radius:20px;background:#fff;scroll-snap-align:start;cursor:zoom-in}
+.anna-review img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.anna-review:focus-visible{outline:2px solid #47705b;outline-offset:-5px}
+.anna-review-viewer{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#102d22;color:var(--paper)}
+.anna-review-viewer[open]{display:flex;flex-direction:column;animation:anna-review-open .2s ease-out}
+.anna-review-viewer::backdrop{background:#102d22}
+html:has(.anna-review-viewer[open]){overflow:hidden}
+.anna-review-viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));border-bottom:1px solid #647f6a}
+.anna-review-viewer-bar a,.anna-review-viewer-bar button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--paper);font:inherit}
+.anna-review-viewer-bar a{text-decoration:underline;text-underline-offset:4px}
+.anna-review-viewer-bar button{border:1px solid #87a18f;border-radius:999px;background:#153a2c;cursor:pointer}
+.anna-review-viewer-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.anna-review-viewer-body img{display:block;width:min(100%,850px);height:auto;margin:0 auto}
+@keyframes anna-review-open{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anna-review-viewer[open]{animation:none}}
 .anna-reviews-meter{margin-top:13px;color:var(--graphite);font-size:14px;font-variant-numeric:tabular-nums}
 .anna-reviews-meter:empty{display:none}
-@media(max-width:1020px){.anna-reviews{grid-auto-columns:calc((100% - var(--review-gap))/2)}}
 @media(max-width:860px){
   .top{position:sticky;inset:0 0 auto;background:#0b241b;color:var(--paper)}
   .top .nav{inset:64px 0 auto;overflow-y:auto;max-height:calc(100dvh - 64px)}
@@ -652,7 +655,7 @@ body{background:var(--base);color:var(--paper)}
 }
 @media(max-width:560px){
   .anna-reviews{--review-gap:12px;grid-auto-columns:calc(100% - 27px)}
-  .anna-reviews figure{padding-block:22px}
+  .anna-review{padding:9px;border-radius:16px}
   .anna-reviews-head{align-items:center}
 }
 
@@ -1194,14 +1197,30 @@ document.documentElement.className += " js";
       </div>
     </div>
     <div class="anna-reviews" id="anna-reviews" role="region" aria-label="Отзывы клиентов" tabindex="0">
-      <figure><figcaption>Оформление бровей<span>29 января 2025</span></figcaption><blockquote>уже не первый раз прихожу к Анне на оформление и окрашивание бровей, это просто восторг!! с Анной мои брови просто преобразились, очень много комплиментов получила благодаря тому что Анна смогла их «раскрыть» спасибо!!!</blockquote></figure>
-      <figure><figcaption>Перманентный макияж<span>16 октября 2025</span></figcaption><blockquote>Очень классный мастер, сделала сначала у нее брови, была в невероятном восторге, все время хотелось смотреться в зеркало Это очень удобно и красиво. Через месяц сделала губы, смотрятся естественно и нежно. Спасибо Анне ❤️</blockquote></figure>
-      <figure><figcaption>Обучение бровистов</figcaption><blockquote>Эти два дня пролетели как один миг: интереснейшая теория, отработки на красивых моделях, уютные кофейные брейки с девичьими разговорами 🤭 ☕... и, конечно, бесценные знания.</blockquote></figure>
-      <figure><figcaption>Об обучении<span>13 декабря 2024</span></figcaption><blockquote>Обучение прошло очень легко, с позитивом, мне было комфортно.</blockquote></figure>
-      <figure><figcaption>Оформление бровей<span>14 декабря 2024</span></figcaption><blockquote>Аня уже знает что мне нужно , я расслабляюсь и получаю удовольствие.</blockquote></figure>
-      <figure><figcaption>Перманентный макияж<span>17 апреля 2026</span></figcaption><blockquote>В этом году пришла на обновление губ. Я всем довольна, в студии чисто уютно, мастер вежливая, очень комфортно с ней общаться. Теперь рекомендую всем своим знакомым.</blockquote></figure>
+      <a class="anna-review" href="reviews/review-01.webp" aria-label="Увеличить отзыв 1"><img src="reviews/review-01.webp" width="1440" height="953" alt="Оригинальный скриншот отзыва 1" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-02.webp" aria-label="Увеличить отзыв 2"><img src="reviews/review-02.webp" width="1440" height="583" alt="Оригинальный скриншот отзыва 2" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-03.webp" aria-label="Увеличить отзыв 3"><img src="reviews/review-03.webp" width="1440" height="1670" alt="Оригинальный скриншот отзыва 3" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-04.webp" aria-label="Увеличить отзыв 4"><img src="reviews/review-04.webp" width="1134" height="2560" alt="Оригинальный скриншот отзыва 4" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-05.webp" aria-label="Увеличить отзыв 5"><img src="reviews/review-05.webp" width="1440" height="1333" alt="Оригинальный скриншот отзыва 5" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-06.webp" aria-label="Увеличить отзыв 6"><img src="reviews/review-06.webp" width="1440" height="698" alt="Оригинальный скриншот отзыва 6" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-07.webp" aria-label="Увеличить отзыв 7"><img src="reviews/review-07.webp" width="1440" height="2517" alt="Оригинальный скриншот отзыва 7" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-08.webp" aria-label="Увеличить отзыв 8"><img src="reviews/review-08.webp" width="1440" height="1952" alt="Оригинальный скриншот отзыва 8" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-09.webp" aria-label="Увеличить отзыв 9"><img src="reviews/review-09.webp" width="1440" height="1705" alt="Оригинальный скриншот отзыва 9" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-10.webp" aria-label="Увеличить отзыв 10"><img src="reviews/review-10.webp" width="1440" height="720" alt="Оригинальный скриншот отзыва 10" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-11.webp" aria-label="Увеличить отзыв 11"><img src="reviews/review-11.webp" width="1433" height="2560" alt="Оригинальный скриншот отзыва 11" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-12.webp" aria-label="Увеличить отзыв 12"><img src="reviews/review-12.webp" width="1440" height="912" alt="Оригинальный скриншот отзыва 12" loading="lazy" decoding="async"></a>
+      <a class="anna-review" href="reviews/review-13.webp" aria-label="Увеличить отзыв 13"><img src="reviews/review-13.webp" width="1440" height="748" alt="Оригинальный скриншот отзыва 13" loading="lazy" decoding="async"></a>
     </div>
     <p class="anna-reviews-meter" id="reviews-meter"></p>
+    <dialog class="anna-review-viewer" id="review-viewer" aria-label="Просмотр отзыва">
+      <div class="anna-review-viewer-bar">
+        <a id="review-original" target="_blank" rel="noopener">Полный размер</a>
+        <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+      </div>
+      <div class="anna-review-viewer-body" tabindex="0" role="region" aria-label="Скриншот отзыва">
+        <img alt="">
+      </div>
+    </dialog>
   </div>
 </section>
 
@@ -1355,6 +1374,24 @@ document.documentElement.className += " js";
   var reviews=d.getElementById('anna-reviews');
   var reviewPrevious=d.getElementById('reviews-prev'), reviewNext=d.getElementById('reviews-next');
   var reviewMeter=d.getElementById('reviews-meter');
+  var reviewViewer=d.getElementById('review-viewer');
+  var reviewImage=reviewViewer.querySelector('img');
+  var reviewOriginal=d.getElementById('review-original');
+  var reviewOpener;
+  reviews.addEventListener('click',function(e){
+    var link=e.target.closest('.anna-review');
+    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!reviewViewer.showModal)return;
+    e.preventDefault();
+    reviewOpener=link;
+    reviewImage.src=link.href;
+    reviewImage.alt=link.firstElementChild.alt;
+    reviewOriginal.href=link.href;
+    reviewViewer.showModal();
+    reviewImage.parentElement.scrollTop=0;
+  });
+  reviewViewer.addEventListener('close',function(){
+    if(reviewOpener)reviewOpener.focus({preventScroll:true});
+  });
   function reviewPositions(){
     var end=reviews.scrollWidth-reviews.clientWidth;
     return Array.from(reviews.children,function(card){return Math.min(end,card.offsetLeft-reviews.firstElementChild.offsetLeft)});
