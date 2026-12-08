@@ -570,6 +570,20 @@ body{background:var(--base);color:var(--paper)}
 .price-disclosure[open] summary svg{transform:rotate(180deg)}
 .price-disclosure .plist{padding:0 clamp(15px,3vw,24px);margin:0}
 .price-disclosure .plist li{border-color:#65816b}
+.service-price{background:linear-gradient(145deg,#153a2c,#102e23)}
+.service-price>summary{color:var(--paper);font-size:clamp(17px,2vw,20px)}
+.service-price-body{padding:clamp(17px,4vw,48px)}
+.service-price-category+.service-price-category{margin-top:clamp(32px,6vw,80px);padding-top:clamp(28px,5vw,64px);border-top:1px solid #68836e}
+.service-price .plist{border:0;border-radius:16px;background:#fff;color:#173528}
+.service-price .plist li{gap:4px 14px;border-color:#dde6de}
+.service-price .plist li:last-child{border-bottom:0}
+.service-price .plist .p{color:#234d38}
+.service-price .plist .d{color:#3e594b}
+.service-price .rv{opacity:1;transform:none;filter:none;transition:none}
+.service-price-why{margin-top:clamp(28px,5vw,64px);padding:clamp(16px,3vw,34px);border-radius:16px}
+.service-price-why .end{margin-top:16px}
+@media(max-width:480px){.service-price .plist li{padding-block:16px}.service-price .plist .n{font-size:16px}.service-price .plist .p{font-size:22px}}
+
 @supports selector(details::details-content){
   .price-disclosure{interpolate-size:allow-keywords}
   .price-disclosure::details-content{block-size:0;overflow:clip;transition:block-size .3s var(--ease),content-visibility .3s allow-discrete}
@@ -935,28 +949,23 @@ document.documentElement.className += " js";
       <h2 id="h-svc" class="rv">Услуги студии</h2>
     </div>
 
-    <div class="switch rv" role="tablist" aria-label="Выберите услугу">
-      <button class="sw" role="tab" id="s-pm" aria-selected="true" aria-controls="v-pm"><span class="c"><svg><use href="#i-lips"/></svg></span><span>Перманентный макияж</span></button>
-      <button class="sw" role="tab" id="s-br" aria-selected="false" aria-controls="v-br" tabindex="-1"><span class="c"><svg><use href="#i-brow"/></svg></span><span>Услуги бровиста</span></button>
-      <button class="sw" role="tab" id="s-la" aria-selected="false" aria-controls="v-la" tabindex="-1"><span class="c"><svg><use href="#i-lash"/></svg></span><span>Ламинирование ресниц</span></button>
-    </div>
-
+    <details class="price-disclosure service-price" id="service-price">
+      <summary>Посмотреть цены на услуги<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="service-price-body">
     <!-- Перманентный макияж -->
-    <div role="tabpanel" id="v-pm" aria-labelledby="s-pm">
+    <div class="service-price-category" id="v-pm">
       <div class="svc-grid">
         <aside class="svc-aside rv d1">
           <h3 class="h3">Перманентный макияж</h3>
           <p class="muted" data-edit="pm-note" data-label="Перманент: пояснение к ценам">Цена не зависит от техники</p>
         </aside>
         <div>
-          <details class="price-disclosure"><summary>Прайс на перманентный макияж<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
-<ul class="plist rv">
+          <ul class="plist">
             <li><span class="n">Перманентный макияж губ</span><span class="p num"><span data-edit="pm-lips" data-label="Перманент губ, ₽">6 000</span><small>₽</small></span></li>
             <li><span class="n">Перманентный макияж бровей</span><span class="p num"><span data-edit="pm-brows" data-label="Перманент бровей, ₽">5 000</span><small>₽</small></span></li>
             <li><span class="n">Перманентный макияж глаз</span><span class="p num"><span data-edit="pm-eyes" data-label="Перманент глаз, ₽">4 000</span><small>₽</small></span></li>
             <li class="note"><span class="n">Коррекция в течение 3 месяцев</span><span class="p num"><span data-edit="pm-corr" data-label="Коррекция, %">50</span><small>%</small></span><span class="d" data-edit="pm-corr-note" data-label="Коррекция: пояснение">По необходимости</span></li>
           </ul>
-</details>
         </div>
       </div>
       <div class="book rv">
@@ -1038,24 +1047,42 @@ document.documentElement.className += " js";
         <a class="btn ghost" href="https://vk.ru/anna_v_beauty" target="_blank" rel="noopener"><svg><use href="#i-vk"/></svg>Написать ВКонтакте</a>
         <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOJ64hMOu7DZuArBhuwykH2_aZ247NA8ypV6dwv4crkbjm5RouQ" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Написать в MAX</a>
       </div>
+      <section class="why service-price-why" aria-labelledby="h-why">
+        <div>
+          <div class="sec-head">
+            <h4 id="h-why" class="h3">Почему перманент</h4>
+          </div>
+          <ul class="list">
+            <li class="rv"><svg><use href="#i-gem"/></svg><p>Перманентный макияж — это дорогой и ухоженный образ</p></li>
+            <li class="rv d1"><svg><use href="#i-sun"/></svg><p>Комфорт в жару, в спортзале, на отдыхе, наедине с любимым</p></li>
+            <li class="rv d2"><svg><use href="#i-wallet"/></svg><p>Экономия на декоративной косметике</p></li>
+            <li class="rv"><svg><use href="#i-mirror"/></svg><p>Уверенность в своей красоте в любой ситуации</p></li>
+            <li class="rv d1"><svg><use href="#i-moon"/></svg><p>Возможность на полчаса дольше поспать утром</p></li>
+            <li class="rv d2"><svg><use href="#i-face"/></svg><p>Возможность скорректировать природные нюансы внешности</p></li>
+          </ul>
+          <div class="end rv">
+            <a class="btn" href="https://dikidi.app/1510772" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Записаться на процедуру</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 7. Контакты ===== -->
     </div>
 
     <!-- Брови -->
-    <div role="tabpanel" id="v-br" aria-labelledby="s-br" hidden>
+    <div class="service-price-category" id="v-br">
       <div class="svc-grid">
         <aside class="svc-aside">
           <h3 class="h3">Услуги бровиста</h3>
           <p class="muted" data-edit="br-note" data-label="Брови: пояснение к ценам">Воск, пинцет, хна, краска и пигменты прямого действия</p>
         </aside>
         <div>
-          <details class="price-disclosure"><summary>Прайс на услуги бровиста<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
-<ul class="plist">
+          <ul class="plist">
             <li><span class="n">Комплексное оформление бровей</span><span class="p num"><span data-edit="br-complex" data-label="Комплексное оформление бровей, ₽">1 300</span><small>₽</small></span></li>
             <li><span class="n">Долговременная укладка</span><span class="p num"><span data-edit="br-lami" data-label="Долговременная укладка, ₽">1 700</span><small>₽</small></span><span class="d" data-edit="br-lami-note" data-label="Долговременная укладка: пояснение">В процедуру входит окрашивание</span></li>
             <li><span class="n">Оформление бровей без окрашивания</span><span class="p num"><span data-edit="br-teen" data-label="Оформление без окрашивания, ₽">950</span><small>₽</small></span><span class="d" data-edit="br-teen-note" data-label="Без окрашивания: пояснение">Построение формы и коррекция воском и пинцетом. Для подростков и взрослых, без окрашивания.</span></li>
             <li><span class="n">Мужская коррекция бровей</span><span class="p num"><span data-edit="br-men" data-label="Мужская коррекция, ₽">1 100</span><small>₽</small></span><span class="d" data-edit="br-men-note" data-label="Мужская коррекция: пояснение">Придание формы. При необходимости незаметное окрашивание.</span></li>
           </ul>
-</details>
         </div>
       </div>
       <div class="book">
@@ -1078,7 +1105,7 @@ document.documentElement.className += " js";
             <li>если брови растут не в том направлении, в котором бы вам хотелось;</li>
             <li>если хотите стильную пушистую форму.</li>
           </ul>
-          <p>В услугу входит окрашивание.</p>
+          <p>В эту услугу уже входит всё, что входит в классическое оформление бровей краской, а также процедура долговременной укладки.</p>
         </div>
         <div class="it">
           <h4>Для мужчин</h4>
@@ -1108,18 +1135,16 @@ document.documentElement.className += " js";
     </div>
 
     <!-- Ламинирование ресниц -->
-    <div role="tabpanel" id="v-la" aria-labelledby="s-la" hidden>
+    <div class="service-price-category" id="v-la">
       <div class="svc-grid">
         <aside class="svc-aside">
           <h3 class="h3">Ламинирование ресниц</h3>
           <p class="muted">Эффект сохраняется 4–8 недель</p>
         </aside>
         <div>
-          <details class="price-disclosure"><summary>Прайс на ламинирование ресниц<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
-<ul class="plist">
+          <ul class="plist">
             <li><span class="n">Ламинирование ресниц</span><span class="p num"><span data-edit="lash" data-label="Ламинирование ресниц, ₽">1 700</span><small>₽</small></span></li>
           </ul>
-</details>
         </div>
       </div>
 
@@ -1163,31 +1188,12 @@ document.documentElement.className += " js";
         <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOJ64hMOu7DZuArBhuwykH2_aZ247NA8ypV6dwv4crkbjm5RouQ" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Написать в MAX</a>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- ===== 6. Почему перманент ===== -->
-<section class="sec why" aria-labelledby="h-why">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="h-why" class="rv">Почему перманент</h2>
-    </div>
-    <ul class="list">
-      <li class="rv"><svg><use href="#i-gem"/></svg><p>Перманентный макияж — это дорогой и ухоженный образ</p></li>
-      <li class="rv d1"><svg><use href="#i-sun"/></svg><p>Комфорт в жару, в спортзале, на отдыхе, наедине с любимым</p></li>
-      <li class="rv d2"><svg><use href="#i-wallet"/></svg><p>Экономия на декоративной косметике</p></li>
-      <li class="rv"><svg><use href="#i-mirror"/></svg><p>Уверенность в своей красоте в любой ситуации</p></li>
-      <li class="rv d1"><svg><use href="#i-moon"/></svg><p>Возможность на полчаса дольше поспать утром</p></li>
-      <li class="rv d2"><svg><use href="#i-face"/></svg><p>Возможность скорректировать природные нюансы внешности</p></li>
-    </ul>
-    <div class="end rv">
-      <a class="btn" href="https://dikidi.app/1510772" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Записаться на процедуру</a>
-      <a class="btn ghost" href="#uslugi">Смотреть цены</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 7. Контакты ===== -->
+<!-- ===== Отзывы ===== -->
 <section class="sec" id="otzyvy" aria-labelledby="h-reviews">
   <div class="wrap">
     <div class="sec-head anna-reviews-head"><h2 id="h-reviews">Отзывы</h2>
@@ -1368,6 +1374,11 @@ document.documentElement.className += " js";
     });
     r.addEventListener('scroll',function(){updRail(r)},{passive:true});
     updRail(r);
+  });
+
+  var servicePrice=d.getElementById('service-price');
+  servicePrice.addEventListener('toggle',function(){
+    if(servicePrice.open)servicePrice.querySelectorAll('.rail').forEach(updRail);
   });
 
   /* Отзывы: нативный свайп, стрелки и видимый диапазон карточек. */
