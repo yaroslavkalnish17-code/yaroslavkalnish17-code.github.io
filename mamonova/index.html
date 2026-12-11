@@ -581,7 +581,7 @@ body{background:var(--base);color:var(--paper)}
 .service-price .service-price-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0 0 clamp(20px,4vw,36px);scroll-margin-top:100px;border-radius:20px;overflow:visible}
 .service-price .service-price-tabs .tab{min-width:0;padding:10px 4px;white-space:normal;overflow-wrap:break-word;border-radius:16px}
 .service-price .service-price-tabs,.service-price-category>:not(.works){touch-action:pan-y pinch-zoom}
-@media(max-width:480px){.service-price .service-price-tabs .tab{font-size:13px}}
+@media(max-width:480px){.service-price-body{padding-inline:12px}.service-price .service-price-tabs{grid-template-columns:1fr .92fr 1.1fr}.service-price .service-price-tabs .tab{padding-inline:2px;font-size:12px;overflow-wrap:normal}}
 .service-price .plist{border:0;border-radius:16px;background:#fff;color:#173528}
 .service-price .plist li{gap:4px 14px;border-color:#dde6de}
 .service-price .plist li:last-child{border-bottom:0}
